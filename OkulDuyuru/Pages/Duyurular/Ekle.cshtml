@@ -1,0 +1,36 @@
+﻿@page
+@model OkulDuyuru.Pages.Duyurular.EkleModel
+
+<h2>Yeni Duyuru</h2>
+
+<form method="post" class="mt-3">
+    <div class="mb-3">
+        <label class="form-label">Başlık</label>
+        <input asp-for="Duyuru.Baslik" class="form-control" />
+        <span asp-validation-for="Duyuru.Baslik" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Kategori</label>
+        <input asp-for="Duyuru.Kategori" class="form-control" />
+        <span asp-validation-for="Duyuru.Kategori" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">İçerik</label>
+        <textarea asp-for="Duyuru.Icerik" class="form-control" rows="6"></textarea>
+        <span asp-validation-for="Duyuru.Icerik" class="text-danger"></span>
+    </div>
+
+    <div class="form-check mb-3">
+        <input asp-for="Duyuru.SabitMi" class="form-check-input" />
+        <label class="form-check-label">Sabitlensin mi?</label>
+    </div>
+
+    <button type="submit" class="btn btn-success">Kaydet</button>
+    <a class="btn btn-secondary" href="/Duyurular">İptal</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

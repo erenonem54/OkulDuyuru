@@ -1,0 +1,89 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.announcement-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+.announcement-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 16px;
+    border: 1px solid rgba(0,0,0,.08);
+    box-shadow: 0 8px 18px rgba(0,0,0,.06);
+    transition: transform .25s ease, box-shadow .25s ease;
+    animation: fadeUp .35s ease both;
+}
+
+    
+    .announcement-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 30px rgba(0,0,0,.12);
+    }
+
+    
+    .announcement-card.pinned {
+        border-left: 5px solid #f4b400;
+    }
+
+
+.announcement-title {
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+}
+
+
+.announcement-category {
+    font-size: .85rem;
+    opacity: .75;
+    margin-bottom: 8px;
+}
+
+.announcement-content {
+    line-height: 1.5;
+    opacity: .9;
+}
+
+
+.announcement-footer {
+    margin-top: 10px;
+    font-size: .8rem;
+    opacity: .7;
+    text-align: right;
+}
+
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

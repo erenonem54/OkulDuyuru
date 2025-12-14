@@ -1,0 +1,54 @@
+﻿@page
+@model OkulDuyuru.Pages.Duyurular.IndexModel
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="m-0">Duyurular</h2>
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-md-6">
+            <input class="form-control" name="q" value="@Model.q" placeholder="Ara: başlık veya içerik" />
+        </div>
+
+        <div class="col-md-4">
+            <input class="form-control" name="kategori" value="@Model.kategori" placeholder="Kategori" />
+        </div>
+
+        <div class="col-md-2 d-grid">
+            <button class="btn btn-outline-primary" type="submit">Filtrele</button>
+        </div>
+    </form>
+</div>
+
+<div class="announcement-grid">
+    @foreach (var d in Model.Liste)
+    {
+        <div class="announcement-card @(d.SabitMi ? "pinned" : "")">
+            <div class="announcement-top">
+                <a class="announcement-title text-decoration-none text-dark fw-bold"
+                   href="/Duyurular/Detay/@d.Id">
+                    @d.Baslik
+                </a>
+                @if (d.SabitMi)
+                {
+                    <span class="badge bg-warning text-dark">Sabit</span>
+                }
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(d.Kategori))
+            {
+                <div class="announcement-category">@d.Kategori</div>
+            }
+
+            <div class="announcement-content">
+                @(d.Icerik.Length > 220 ? d.Icerik.Substring(0, 220) + "..." : d.Icerik)
+            </div>
+
+            <div class="announcement-footer d-flex justify-content-between align-items-center">
+                <span>@d.YayinTarihi.ToString("dd.MM.yyyy HH:mm")</span>
+                <a class="btn btn-sm btn-outline-danger"
+                   href="/Duyurular/Sil/@d.Id">
+                    Sil
+                </a>
+            </div>
+        </div>
+    }
+</div>

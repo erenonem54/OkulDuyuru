@@ -1,0 +1,25 @@
+﻿@page "{id:int}"
+@model OkulDuyuru.Pages.Duyurular.DetayModel
+
+<a class="btn btn-link mb-3" href="/Duyurular">← Duyurulara dön</a>
+
+<div class="announcement-card">
+    <div class="announcement-title">@Model.Duyuru!.Baslik</div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.Duyuru.Kategori))
+    {
+        <div class="announcement-category">@Model.Duyuru.Kategori</div>
+    }
+
+    <div class="announcement-content mt-3">
+        @Model.Duyuru.Icerik
+    </div>
+
+    <div class="announcement-footer mt-3">
+        @Model.Duyuru.YayinTarihi.ToString("dd.MM.yyyy HH:mm")
+        @if (Model.Duyuru.SabitMi)
+        {
+            <span class="badge bg-warning text-dark ms-2">Sabit</span>
+        }
+    </div>
+</div>

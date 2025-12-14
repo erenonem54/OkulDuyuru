@@ -1,0 +1,15 @@
+﻿@page "{id:int}"
+@model OkulDuyuru.Pages.Duyurular.SilModel
+
+<h2>Silme Onayı</h2>
+
+<div class="alert alert-warning">
+    <div><strong>Bu duyuruyu silmek istediğine emin misin?</strong></div>
+    <div class="mt-2"><strong>@Model.Duyuru!.Baslik</strong></div>
+    <div class="text-muted">@Model.Duyuru.YayinTarihi.ToString("dd.MM.yyyy HH:mm")</div>
+</div>
+
+<form method="post">
+    <button type="submit" class="btn btn-danger">Evet, Sil</button>
+    <a class="btn btn-secondary" href="/Duyurular">Vazgeç</a>
+</form>
